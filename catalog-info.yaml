@@ -1,0 +1,28 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: quicktask-gitops
+  title: QuickTask GitOps circuit
+  description: GitOps circuit on kind that deploys QuickTask with Argo CD and a generic Helm chart
+spec:
+  owner: user:default/slashispy
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: kind-gitops-utility-belt
+  title: kind GitOps utility belt
+  description: Creates the kind cluster, installs Argo CD and starts the circuit
+  tags: [kind, gitops]
+  annotations:
+    github.com/project-slug: x-factor-machine/kind-gitops-utility-belt
+  links:
+    - url: https://x-factor-machine.github.io/kind-gitops-utility-belt/
+      title: Project site
+    - url: https://x-factor-machine.github.io/kind-gitops-utility-belt/tutorial
+      title: Tutorial
+spec:
+  type: tool
+  lifecycle: experimental
+  owner: user:default/slashispy
+  system: quicktask-gitops

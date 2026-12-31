@@ -58,9 +58,9 @@ resto lo lee Argo CD directamente desde GitHub.
 ```bash
 mkdir -p ~/Developer/go/proyectos ~/Developer/java/proyectos
 cd ~/Developer/go/proyectos
-git clone https://github.com/slashispy/kind-gitops-utility-belt
-git clone https://github.com/slashispy/quicktask
-git clone https://github.com/slashispy/quicktask-auth ~/Developer/java/proyectos/quicktask-auth
+git clone https://github.com/x-factor-machine/kind-gitops-utility-belt
+git clone https://github.com/x-factor-machine/quicktask
+git clone https://github.com/x-factor-machine/quicktask-auth ~/Developer/java/proyectos/quicktask-auth
 cd kind-gitops-utility-belt
 ```
 

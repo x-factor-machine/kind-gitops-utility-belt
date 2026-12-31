@@ -31,7 +31,7 @@ export AUTH_IMAGE_REF="${REGISTRY_HOST}/${AUTH_IMAGE_NAME}:${IMAGE_TAG}"
 export QUICKTASK_AUTH_DIR="${QUICKTASK_AUTH_DIR:-$HOME/Developer/java/proyectos/quicktask-auth}"
 
 # Repo de manifiestos de Argo CD (App of Apps). Se aplica a mano app-of-apps.yaml.
-export ARGOCD_APPS_REPO="${ARGOCD_APPS_REPO:-https://github.com/slashispy/gitops-argocd-apps}"
+export ARGOCD_APPS_REPO="${ARGOCD_APPS_REPO:-https://github.com/x-factor-machine/gitops-argocd-apps}"
 export ARGOCD_APPS_REF="${ARGOCD_APPS_REF:-main}"
 
 # Namespace de la app.

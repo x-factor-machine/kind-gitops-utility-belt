@@ -63,12 +63,12 @@ responsabilidades):
 
 | Repo | Responsabilidad |
 |---|---|
-| [`quicktask`](https://github.com/slashispy/quicktask) | **Aplicación.** API Go 1.25 con MongoDB, validación de JWT RS256, `/health` y `/ready`, tests unitarios y de integración (testcontainers) y CI en GitHub Actions. |
-| [`quicktask-auth`](https://github.com/slashispy/quicktask-auth) | **Emisor de JWT.** Microservicio Quarkus (Java 21): `client_credentials`, tokens RS256, JWKS y health checks. Sin base de datos; tests con `@QuarkusTest`. |
-| [`helm-chart-generic-app`](https://github.com/slashispy/helm-chart-generic-app) | **Chart genérico.** Despliega cualquier app stateless parametrizada por values; MongoDB opcional; `values.schema.json` valida el contrato. No conoce `quicktask`. |
-| [`gitops-app-values`](https://github.com/slashispy/gitops-app-values) | **Configuración por app.** `apps/<app>/{values.yaml,metadata.yaml}`. Añadir una app = añadir una carpeta. |
-| [`gitops-argocd-apps`](https://github.com/slashispy/gitops-argocd-apps) | **Orquestación Argo CD.** App of Apps, AppProject y ApplicationSet con git files generator. |
-| [`kind-gitops-utility-belt`](https://github.com/slashispy/kind-gitops-utility-belt) | **Bootstrap (este repo).** Cluster KIND, instalación de Argo CD, carga de imágenes, claves JWT, Makefile y este sitio. |
+| [`quicktask`](https://github.com/x-factor-machine/quicktask) | **Aplicación.** API Go 1.25 con MongoDB, validación de JWT RS256, `/health` y `/ready`, tests unitarios y de integración (testcontainers) y CI en GitHub Actions. |
+| [`quicktask-auth`](https://github.com/x-factor-machine/quicktask-auth) | **Emisor de JWT.** Microservicio Quarkus (Java 21): `client_credentials`, tokens RS256, JWKS y health checks. Sin base de datos; tests con `@QuarkusTest`. |
+| [`helm-chart-generic-app`](https://github.com/x-factor-machine/helm-chart-generic-app) | **Chart genérico.** Despliega cualquier app stateless parametrizada por values; MongoDB opcional; `values.schema.json` valida el contrato. No conoce `quicktask`. |
+| [`gitops-app-values`](https://github.com/x-factor-machine/gitops-app-values) | **Configuración por app.** `apps/<app>/{values.yaml,metadata.yaml}`. Añadir una app = añadir una carpeta. |
+| [`gitops-argocd-apps`](https://github.com/x-factor-machine/gitops-argocd-apps) | **Orquestación Argo CD.** App of Apps, AppProject y ApplicationSet con git files generator. |
+| [`kind-gitops-utility-belt`](https://github.com/x-factor-machine/kind-gitops-utility-belt) | **Bootstrap (este repo).** Cluster KIND, instalación de Argo CD, carga de imágenes, claves JWT, Makefile y este sitio. |
 
 ## Cómo fluye un despliegue
 
@@ -97,7 +97,7 @@ cambia algo, el *self-heal* lo revierte; si cambia Git, Argo CD lo aplica.
   todo; el resto es declarativo.
 - **Registry local.** Un contenedor `registry:2` en la red de KIND (`localhost:5001`)
   mantiene la demo autocontenida y permite que el CI publique tags inmutables por SHA.
-  Evolución a GHCR en [`ci/pipeline.md`](https://github.com/slashispy/kind-gitops-utility-belt/blob/main/ci/pipeline.md).
+  Evolución a GHCR en [`ci/pipeline.md`](https://github.com/x-factor-machine/kind-gitops-utility-belt/blob/main/ci/pipeline.md).
 - **Readiness real.** `/ready` hace ping a MongoDB; `/health` solo indica que el
   proceso vive. Cada probe usa el endpoint adecuado.
 - **Una app nueva = una carpeta.** `quicktask-auth` entró al circuito añadiendo
@@ -129,9 +129,9 @@ cambia algo, el *self-heal* lo revierte; si cambia Git, Argo CD lo aplica.
 ## Probarlo
 
 ```bash
-git clone https://github.com/slashispy/kind-gitops-utility-belt
-git clone https://github.com/slashispy/quicktask
-git clone https://github.com/slashispy/quicktask-auth ~/Developer/java/proyectos/quicktask-auth
+git clone https://github.com/x-factor-machine/kind-gitops-utility-belt
+git clone https://github.com/x-factor-machine/quicktask
+git clone https://github.com/x-factor-machine/quicktask-auth ~/Developer/java/proyectos/quicktask-auth
 cd kind-gitops-utility-belt
 make bootstrap     # up + argocd + image + keys + apps
 make status

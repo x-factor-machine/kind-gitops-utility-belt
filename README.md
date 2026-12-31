@@ -9,16 +9,16 @@ Es una de las seis piezas del circuito:
 
 | Repo | Rol |
 |---|---|
-| [`quicktask`](https://github.com/slashispy/quicktask) | Aplicación (API Go + MongoDB), valida JWT. |
-| [`quicktask-auth`](https://github.com/slashispy/quicktask-auth) | Emisor de JWT (Quarkus, client credentials, RS256). |
-| [`helm-chart-generic-app`](https://github.com/slashispy/helm-chart-generic-app) | Helm chart genérico y reutilizable. |
-| [`gitops-app-values`](https://github.com/slashispy/gitops-app-values) | Values por app que parametrizan el chart. |
-| [`gitops-argocd-apps`](https://github.com/slashispy/gitops-argocd-apps) | App of Apps + ApplicationSet de Argo CD. |
+| [`quicktask`](https://github.com/x-factor-machine/quicktask) | Aplicación (API Go + MongoDB), valida JWT. |
+| [`quicktask-auth`](https://github.com/x-factor-machine/quicktask-auth) | Emisor de JWT (Quarkus, client credentials, RS256). |
+| [`helm-chart-generic-app`](https://github.com/x-factor-machine/helm-chart-generic-app) | Helm chart genérico y reutilizable. |
+| [`gitops-app-values`](https://github.com/x-factor-machine/gitops-app-values) | Values por app que parametrizan el chart. |
+| [`gitops-argocd-apps`](https://github.com/x-factor-machine/gitops-argocd-apps) | App of Apps + ApplicationSet de Argo CD. |
 | **`kind-gitops-utility-belt`** | **Bootstrap del cluster y del circuito (este repo).** |
 
 > 📖 **Tutorial detallado paso a paso:** [`docs/tutorial.md`](docs/tutorial.md)
 > — qué ejecutar y cómo ver cada pieza funcionando.
-> 🌐 **Sitio del proyecto (GitHub Pages):** https://slashispy.github.io/kind-gitops-utility-belt/
+> 🌐 **Sitio del proyecto (GitHub Pages):** https://x-factor-machine.github.io/kind-gitops-utility-belt/
 
 ## Cómo funciona
 
@@ -189,7 +189,7 @@ Los scripts leen estas variables (con valores por defecto en `scripts/lib.sh`):
 | `QUICKTASK_DIR` | `~/Developer/go/proyectos/quicktask` | Ruta local del repo de la app (para `docker build`). |
 | `QUICKTASK_AUTH_DIR` | `~/Developer/java/proyectos/quicktask-auth` | Ruta local del repo del emisor de JWT. |
 | `AUTH_IMAGE_NAME` | `quicktask-auth` | Imagen del emisor de JWT (mismo `IMAGE_TAG`). |
-| `ARGOCD_APPS_REPO` | `https://github.com/slashispy/gitops-argocd-apps` | Repo de la App of Apps. |
+| `ARGOCD_APPS_REPO` | `https://github.com/x-factor-machine/gitops-argocd-apps` | Repo de la App of Apps. |
 | `ARGOCD_APPS_REF` | `main` | Revisión del repo de Argo CD apps. |
 | `APP_NAMESPACE` | `quicktask` | Namespace de la app. |
 
